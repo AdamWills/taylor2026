@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import { GAME_URL, MINI_GAMES } from '../data/game';
+import gameMenu from '../assets/game/game-menu.png';
+import gameWelcome from '../assets/game/game-welcome.png';
+---
+
+<BaseLayout
+	title="Play Safe and Sound | Taylor the Turtle"
+	description="Safe and Sound is a free Taylor the Turtle game for kids: five little games about body rights and keeping safe, made for phones and tablets."
+>
+	<Header />
+	<main id="main" class="paper">
+		<div class="container-site grid items-center gap-10 py-14 lg:grid-cols-[5fr_6fr] lg:py-20">
+			<div>
+				<h1 class="display-tight max-w-[16ch] text-4xl text-balance lg:text-5xl">Play Safe and Sound with Taylor</h1>
+				<p class="mt-5 max-w-[48ch] text-forest/80">
+					A free game for kids, with five little games about our bodies and keeping safe. Play it
+					together, and let the questions come up as you go.
+				</p>
+				<Button class="mt-7" variant="mustard" href={GAME_URL}>Play the game</Button>
+				<p class="mt-4 text-[14px] font-bold text-forest/70">
+					Works best on a phone or tablet turned sideways.
+				</p>
+			</div>
+			<Image
+				src={gameMenu}
+				alt="The game's menu: “My body belongs to me! Tap on a game to play”, with five games to choose from and Taylor waving."
+				class="w-full rounded-3xl border-4 border-white shadow-lg"
+				widths={[640, 1280]}
+				sizes="(min-width: 1024px) 600px, 100vw"
+			/>
+		</div>
+
+		<div class="container-site grid gap-10 pb-16 lg:grid-cols-2 lg:pb-24">
+			<section aria-labelledby="inside-heading">
+				<h2 id="inside-heading" class="display-tight text-3xl text-balance">What's inside</h2>
+				<ul class="mt-5 flex flex-wrap gap-2.5" role="list">
+					{MINI_GAMES.map((name) => (
+						<li class="rounded-full bg-white px-4 py-2 font-extrabold text-pine shadow-sm">{name}</li>
+					))}
+				</ul>
+				<Image
+					src={gameWelcome}
+					alt="The game's welcome screen: “Safe and Sound”, with buttons for “Let's play!” and “For caring adults”."
+					class="mt-8 w-full rounded-3xl border-4 border-white shadow-lg"
+					widths={[640, 1280]}
+					sizes="(min-width: 1024px) 560px, 100vw"
+				/>
+			</section>
+
+			<section aria-labelledby="adults-heading">
+				<h2 id="adults-heading" class="display-tight text-3xl text-balance">For caring adults</h2>
+				<ul class="mt-5 max-w-[52ch] list-disc space-y-3 pl-5 text-forest/80 marker:text-ochre">
+					<li>It's free, with no ads and nothing to sign up for.</li>
+					<li>It runs in the web browser, so there's nothing to install. You can also add it to your home screen.</li>
+					<li>
+						Tap <strong class="text-forest">For caring adults</strong> on the game's first screen to read what
+						each game teaches, and to find support from SAC Brant and Ganohkwasra.
+					</li>
+					<li>There's music: the speaker button at the top turns it off.</li>
+				</ul>
+				<p class="mt-8 max-w-[52ch] rounded-2xl bg-white p-5 text-[15px] text-forest/80">
+					Safe and Sound was designed and built by a team of students, for Taylor the Turtle.
+				</p>
+			</section>
+		</div>
+	</main>
+	<Footer />
+</BaseLayout>
